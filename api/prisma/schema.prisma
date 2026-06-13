@@ -1,0 +1,23 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+/// One posture analysis result. We store the derived analysis, never the raw photo.
+model Analysis {
+  id          String   @id @default(cuid())
+  createdAt   DateTime @default(now())
+  topFix      String
+  corrections String[]
+  issues      String[]
+  summary     String
+  rating      Int      @default(0)
+  email       String?
+  sessionId   String?
+
+  @@index([createdAt])
+}
